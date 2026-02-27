@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amazon Elements Deep Dive Guide</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #E4EAF2; color: #191A2E; }
+  .page { max-width: 1440px; margin: 30px auto; padding: 0 20px; }
+
+  .header { background: #191A2E; text-align: center; padding: 18px 20px 12px; border-radius: 12px 12px 0 0; }
+  .header h1 { font-size: 22px; color: white; margin-bottom: 4px; }
+  .subheader { background: #0F3460; color: #A8C4E0; text-align: center; padding: 8px 20px;
+    border-radius: 0 0 12px 12px; font-size: 13px; margin-bottom: 22px; }
+
+  .section-title, .sec-hdr { background: #191A2E !important; color: white; text-align: center;
+    padding: 15px 20px 10px; border-radius: 12px 12px 0 0; margin-top: 44px; }
+  .section-title h1, .sec-hdr h1 { font-size: 20px; }
+  .section-sub, .sec-sub { background: #0F3460 !important; color: #A8C4E0; text-align: center;
+    padding: 8px 20px; border-radius: 0 0 12px 12px; font-size: 13px; margin-bottom: 16px; }
+
+  table { width: 100%; border-collapse: collapse; margin-bottom: 8px; border-radius: 10px;
+    overflow: hidden; box-shadow: 0 3px 12px rgba(15,52,96,0.18); }
+  th { background: #191A2E !important; color: white; padding: 11px 12px; font-size: 12px; text-align: center; }
+  td { padding: 9px 11px; font-size: 11.5px; vertical-align: top;
+    border-bottom: 1px solid #C8D6E5; border-right: 1px solid #DDE5EF; }
+  tr:last-child td { border-bottom: none; }
+
+  .footer-tip, .footer-warn, .footer { background: #0F3460; color: #A8C4E0; text-align: center;
+    padding: 10px 16px; border-radius: 10px; font-size: 12px; margin-top: 6px; margin-bottom: 44px; }
+
+  .formula-bar, .formula { display: flex; border-radius: 10px; overflow: hidden; margin: 10px 0 6px;
+    box-shadow: 0 2px 8px rgba(15,52,96,0.2); }
+  .formula-label, .f-lbl { background: #191A2E; color: #A8C4E0; font-weight: bold;
+    padding: 10px 16px; font-size: 13px; white-space: nowrap; }
+  .formula-val, .f-val { flex: 1; background: #0F3460; padding: 10px 16px; color: white;
+    font-size: 13px; font-weight: bold; }
+
+  .badge { display: inline-block; padding: 3px 9px; border-radius: 12px; font-weight: bold; font-size: 11px; color: white; }
+  .b-orange{background:#E8630A} .b-red{background:#C0392B} .b-purple{background:#6C3483}
+  .b-green{background:#1A7A4A} .b-blue{background:#1A5276} .b-teal{background:#0E6655}
+  .b-gold{background:#B7770D}
+
+  .pri-high{color:#C0392B;font-weight:bold} .pri-medhigh{color:#E8630A;font-weight:bold}
+  .pri-med{color:#1A5276;font-weight:bold}  .pri-hidden{color:#1A7A4A;font-weight:bold}
+  .pri-teal{color:#0E6655;font-weight:bold}
+
+  .r-orange{background:#FEF5E7} .r-red{background:#FDEDEC} .r-purple{background:#F4ECF7}
+  .r-green{background:#EAFAF1}  .r-blue{background:#EBF5FB}  .r-teal{background:#E8F8F5}
+  .r-gold{background:#FEF9E7}   .r-gray{background:#F4F6F9}  .r-coral{background:#FEF0E7}
+  .r-cons{background:#FDEDEC !important} .r-inst{background:#EAFAF1 !important}
+
+  .avoid-what{color:#922B21;font-weight:bold;font-size:11.5px}
+  .bullet-ex, .example, .ex{color:#2C3E50;font-style:italic;font-size:11px;line-height:1.6}
+  .num{font-size:22px;font-weight:bold;text-align:center}
+  .lbl, .label{font-weight:bold;text-align:center;font-size:12px;line-height:1.5}
+  .dodo{font-size:11px;line-height:1.7}
+
+  @media print {
+    body{background:white} .page{max-width:100%;margin:0;padding:8px}
+    table{page-break-inside:avoid}
+    .section-title,.sec-hdr{page-break-before:always;margin-top:0}
+    .footer-tip,.footer-warn,.footer{margin-bottom:16px}
+  }
+</style>
+</head>
+<body><div class="page">
+
+<!-- ═══ PAGE 1: TITLE ═══ -->
+<div class="sec-hdr" style="background:#191A2E"><h1>📌 Amazon Title — Complete Deep Dive: Every Component Explained</h1></div>
+<div class="sec-sub" style="background:#0F3460">The title is your #1 ranking and conversion factor. Customers decide in 3 seconds — get it right every time.</div>
+<table>
+<thead style="background:#191A2E"><tr>
+  <th style="width:4%">POS</th><th style="width:8%">COMPONENT</th><th style="width:17%">WHAT GOES HERE</th>
+  <th style="width:12%">KEYWORD TYPE</th><th style="width:8%">CHAR GUIDE</th><th style="width:26%">LIVE EXAMPLE</th><th style="width:25%">DO ✅ & DON'T ❌</th>
+</tr></thead>
+<tbody>
+<tr class="r-orange">
+  <td class="num" style="color:#FF6B35">1</td>
+  <td class="lbl" style="color:#FF6B35">BRAND NAME</td>
+  <td>Always place your brand name first. Amazon policy requires it for brand-registered sellers. Builds brand recognition over time.</td>
+  <td style="text-align:center;color:#FF6B35;font-weight:bold">Brand Name Only<br>(No keyword mixing)</td>
+  <td style="text-align:center;color:#FF6B35;font-weight:bold">1–30 chars<br>Just the brand</td>
+  <td class="ex">AquaFlow | NovaSport | ZenHome</td>
+  <td class="dodo">✅ Exact registered brand name<br>✅ Capitalize properly<br>❌ Don't add keywords here<br>❌ No all caps for brand<br>❌ No taglines here</td>
+</tr>
+<tr class="r-red">
+  <td class="num" style="color:#E74C3C">2</td>
+  <td class="lbl" style="color:#E74C3C">PRIMARY KEYWORD</td>
+  <td>The single highest-volume keyword. Place immediately after the brand name for maximum SEO weight. This is what customers search most often.</td>
+  <td style="text-align:center;color:#E74C3C;font-weight:bold">Primary Keyword<br>(Highest search volume,<br>most relevant)</td>
+  <td style="text-align:center;color:#E74C3C;font-weight:bold">15–40 chars<br>Core product term</td>
+  <td class="ex">Stainless Steel Water Bottle | Yoga Mat Non Slip | Wireless Earbuds</td>
+  <td class="dodo">✅ Highest volume keyword<br>✅ Exact match preferred<br>✅ Right after brand name<br>❌ Don't keyword stuff<br>❌ Don't repeat elsewhere<br>❌ No competitor brand names</td>
+</tr>
+<tr class="r-blue">
+  <td class="num" style="color:#2980B9">3</td>
+  <td class="lbl" style="color:#2980B9">KEY FEATURE / USP</td>
+  <td>The most important differentiating feature. Keep it concise and factual. This is what makes a customer choose you over the competition.</td>
+  <td style="text-align:center;color:#2980B9;font-weight:bold">Attribute Keywords<br>(material, feature,<br>technology)</td>
+  <td style="text-align:center;color:#2980B9;font-weight:bold">10–30 chars<br>One strong feature</td>
+  <td class="ex">Double Wall Insulated | Extra Thick 6mm | Active Noise Cancelling</td>
+  <td class="dodo">✅ Most unique feature<br>✅ Use attribute keywords<br>✅ Factual and verifiable<br>❌ No vague words like 'amazing'<br>❌ Don't stack 3+ features<br>❌ No subjective claims</td>
+</tr>
+<tr class="r-purple">
+  <td class="num" style="color:#9B59B6">4</td>
+  <td class="lbl" style="color:#9B59B6">SIZE / QTY / VARIANT</td>
+  <td>Include the specific size, volume, count, or color for this ASIN. Critical for customers who are filtering by size or quantity in search results.</td>
+  <td style="text-align:center;color:#9B59B6;font-weight:bold">Specification Keywords<br>(size, capacity,<br>count, color)</td>
+  <td style="text-align:center;color:#9B59B6;font-weight:bold">8–20 chars<br>Specific variant</td>
+  <td class="ex">1 Litre | Pack of 3 | 32oz | Large | Black</td>
+  <td class="dodo">✅ Exact size/qty for this ASIN<br>✅ Use standard units<br>✅ Match what's in the box<br>❌ Don't list multiple sizes<br>❌ No approximate ranges<br>❌ No color if not relevant</td>
+</tr>
+<tr class="r-green">
+  <td class="num" style="color:#1E8449">5</td>
+  <td class="lbl" style="color:#1E8449">USE-CASE / AUDIENCE</td>
+  <td>Add the primary use-case or target audience if character space allows. Captures long-tail search intent and helps customers self-identify with your product.</td>
+  <td style="text-align:center;color:#1E8449;font-weight:bold">Use-case Keywords<br>Audience Keywords<br>(for gym, for kids...)</td>
+  <td style="text-align:center;color:#1E8449;font-weight:bold">10–25 chars<br>If space allows</td>
+  <td class="ex">For Gym and Office | For Kids School | For Travel</td>
+  <td class="dodo">✅ Most relevant use-case<br>✅ Target audience if clear<br>✅ Only if space allows<br>❌ Don't force if space is tight<br>❌ No generic 'for everyone'<br>❌ Don't list multiple uses</td>
+</tr>
+</tbody></table>
+<div class="formula"><div class="f-lbl" style="color:#FF6B35">📐 TITLE FORMULA:</div><div class="f-val" style="background:#0F3460">[Brand Name]  +  [Primary Keyword]  +  [Key Feature]  +  [Size/Qty]  +  [Use-case if space allows]</div></div>
+<div class="footer" style="background:#0F3460">💡 Char Limit: Most categories allow 150–200 characters. Check Seller Central for your specific category limit. Always prioritize: Brand → Primary KW → Feature → Size → Use-case. Never sacrifice the primary keyword position for anything.</div>
+
+<!-- ═══ PAGE 2: MAIN IMAGE ═══ -->
+<div class="sec-hdr" style="background:#191A2E"><h1>🖼️ Amazon Listing Images — Complete Deep Dive: All 7 Images Explained</h1></div>
+<div class="sec-sub" style="background:#0F3460">Images are your silent salesperson. 93% of customers say visuals are the #1 factor in purchase decisions. Every image slot has a specific job — use all 7 strategically.</div>
+<table>
+<thead style="background:#191A2E"><tr>
+  <th style="width:4%">IMG #</th>
+  <th style="width:10%">IMAGE NAME</th>
+  <th style="width:17%">WHAT TO SHOW</th>
+  <th style="width:10%">BACKGROUND</th>
+  <th style="width:10%">SIZE / SPEC</th>
+  <th style="width:26%">LIVE EXAMPLE</th>
+  <th style="width:23%">DO ✅ & DON'T ❌</th>
+</tr></thead>
+<tbody>
+<tr class="r-orange">
+  <td class="num" style="color:#FF6B35">1</td>
+  <td class="lbl" style="color:#FF6B35">MAIN IMAGE<br>(Hero Shot)</td>
+  <td>Product alone, full frame, no props, no text, no logos. This is Amazon's strict policy image. Must show exactly what's in the box. Customer's first impression — clarity is everything.</td>
+  <td style="text-align:center;color:#FF6B35;font-weight:bold">Pure White<br>#FFFFFF<br>Mandatory</td>
+  <td style="text-align:center;color:#FF6B35;font-weight:bold">Min 1000x1000px<br>Product fills<br>85% of frame</td>
+  <td class="ex">Clean stainless steel water bottle centered on pure white background. No shadow, no text, no props. Lid on. Full bottle visible from cap to base.</td>
+  <td class="dodo">✅ Pure white background only<br>✅ Product fills 85% of frame<br>✅ Highest resolution possible<br>❌ No text or graphics<br>❌ No lifestyle props<br>❌ No watermarks or logos</td>
+</tr>
+<tr class="r-red">
+  <td class="num" style="color:#E74C3C">2</td>
+  <td class="lbl" style="color:#E74C3C">INFOGRAPHIC<br>(Feature Callouts)</td>
+  <td>Product with text callouts highlighting top 4–5 features. Use arrows or lines pointing to specific parts. Most informative image — customers read this before the bullets. Pack in key specs here.</td>
+  <td style="text-align:center;color:#E74C3C;font-weight:bold">White or<br>Light Grey<br>#F5F5F5</td>
+  <td style="text-align:center;color:#E74C3C;font-weight:bold">1500x1500px<br>Bold readable<br>font min 30pt</td>
+  <td class="ex">Bottle with 5 callout lines: → Double Wall Vacuum Insulated → BPA-Free 304 Stainless Steel → Leak-Proof Dual Lock Lid → Keeps Cold 24hrs / Hot 12hrs → Wide Mouth — Easy Fill & Clean</td>
+  <td class="dodo">✅ Max 5 callouts — clean layout<br>✅ Bold, readable font size<br>✅ Arrows pointing to product parts<br>❌ No more than 5 callouts<br>❌ No cluttered text blocks<br>❌ No colored background distractions</td>
+</tr>
+<tr class="r-blue">
+  <td class="num" style="color:#2980B9">3</td>
+  <td class="lbl" style="color:#2980B9">LIFESTYLE<br>IMAGE #1</td>
+  <td>Product in real-world use by target audience. Show the primary use-case scenario. Customer must see themselves in this image. Emotion and aspiration drive clicks more than specs at this stage.</td>
+  <td style="text-align:center;color:#2980B9;font-weight:bold">Natural Scene<br>Gym / Office /<br>Outdoor</td>
+  <td style="text-align:center;color:#2980B9;font-weight:bold">1500x1500px<br>Natural lighting<br>High resolution</td>
+  <td class="ex">Fitness enthusiast at the gym, AquaFlow bottle in hand between sets. Weights rack in background. Natural sweat, authentic feel. Product clearly visible and prominent in frame.</td>
+  <td class="dodo">✅ Real person, authentic scene<br>✅ Product prominent in frame<br>✅ Target audience represented<br>❌ No overly staged stock photo feel<br>❌ No cluttered backgrounds<br>❌ Product must not be too small</td>
+</tr>
+<tr class="r-purple">
+  <td class="num" style="color:#9B59B6">4</td>
+  <td class="lbl" style="color:#9B59B6">SIZE / SCALE<br>COMPARISON</td>
+  <td>Show exact dimensions, capacity, or size relative to a common object (hand, desk, bag). Eliminates size confusion — one of the top reasons for returns. Include weight and capacity as text overlay.</td>
+  <td style="text-align:center;color:#9B59B6;font-weight:bold">White or<br>Minimal Clean<br>Background</td>
+  <td style="text-align:center;color:#9B59B6;font-weight:bold">1500x1500px<br>Dimension lines<br>clearly readable</td>
+  <td class="ex">Bottle held in a hand showing real-world size. Dimension overlay: Height 28cm | Diameter 7.5cm | Capacity 1 Litre | Weight 350g. Fits standard cup holder shown alongside.</td>
+  <td class="dodo">✅ Real hand or common object for scale<br>✅ Exact measurements as text overlay<br>✅ Show fits in bag/cup holder<br>❌ No misleading size angles<br>❌ Don't skip weight and capacity<br>❌ No cluttered measurement lines</td>
+</tr>
+<tr class="r-green">
+  <td class="num" style="color:#1E8449">5</td>
+  <td class="lbl" style="color:#1E8449">FEATURE<br>CLOSE-UP</td>
+  <td>Macro/close-up shot of the most important single feature. Lid mechanism, material texture, seal, hinge, nozzle — whatever your #1 USP is, zoom in and prove it visually. Trust is built in the details.</td>
+  <td style="text-align:center;color:#1E8449;font-weight:bold">White or<br>Contrasting<br>Solid Color</td>
+  <td style="text-align:center;color:#1E8449;font-weight:bold">1500x1500px<br>Macro shot<br>Sharp focus</td>
+  <td class="ex">Extreme close-up of the dual-lock lid mechanism showing the two-click safety lock. Small text overlay: "Zero Leak Dual-Lock System — Click. Lock. Go." Food-grade silicone seal visible.</td>
+  <td class="dodo">✅ Sharpest focus on key feature<br>✅ Short text overlay to explain<br>✅ Show quality and craftsmanship<br>❌ No blurry macro shots<br>❌ Don't show minor features here<br>❌ No dark or unclear lighting</td>
+</tr>
+<tr class="r-teal">
+  <td class="num" style="color:#1ABC9C">6</td>
+  <td class="lbl" style="color:#1ABC9C">LIFESTYLE<br>IMAGE #2<br>+ USE-CASE</td>
+  <td>Second lifestyle shot covering a different use-case or audience segment. If Image 3 showed gym, show office or travel here. Expand your audience reach. Gifting angle works well in this slot too.</td>
+  <td style="text-align:center;color:#1ABC9C;font-weight:bold">Natural Scene<br>Office / Travel /<br>Outdoor</td>
+  <td style="text-align:center;color:#1ABC9C;font-weight:bold">1500x1500px<br>Different scene<br>from Image 3</td>
+  <td class="ex">Working professional at a clean office desk, AquaFlow bottle beside a laptop. Soft natural window light. Minimal, premium feel. Optional text: "From Gym to Boardroom — Built for Both."</td>
+  <td class="dodo">✅ Different scenario from Image 3<br>✅ Different audience if possible<br>✅ Optional short lifestyle headline<br>❌ Don't repeat same scene as Image 3<br>❌ No busy or distracting backgrounds<br>❌ Product must remain prominent</td>
+</tr>
+<tr class="r-gold">
+  <td class="num" style="color:#F39C12">7</td>
+  <td class="lbl" style="color:#F39C12">IN-BOX CONTENTS<br>+ WARRANTY</td>
+  <td>Flat-lay of everything included in the box. Eliminates post-purchase disappointment and reduces returns. Add warranty badge and support promise as text overlay. The most trust-building closing image.</td>
+  <td style="text-align:center;color:#F39C12;font-weight:bold">White or<br>Light Grey<br>Clean Flat-lay</td>
+  <td style="text-align:center;color:#F39C12;font-weight:bold">1500x1500px<br>All items clearly<br>visible + labeled</td>
+  <td class="ex">Flat-lay showing: 1x AquaFlow Bottle | 2x Lids (Straw + Wide Mouth) | 1x Cleaning Brush | 1x Carry Bag | 1x Warranty Card. Text overlay: "Lifetime Warranty — 30-Day Money Back Guarantee."</td>
+  <td class="dodo">✅ Every box item visible and labeled<br>✅ Warranty badge as overlay<br>✅ Clean flat-lay arrangement<br>❌ Don't miss any box contents<br>❌ No messy or random arrangement<br>❌ Don't skip warranty mention here</td>
+</tr>
+</tbody></table>
+<div class="formula"><div class="f-lbl" style="color:#FF6B35">📐 IMAGE SEQUENCE:</div><div class="f-val" style="background:#0F3460">Main Hero → Infographic → Lifestyle #1 → Size/Scale → Feature Close-up → Lifestyle #2 → In-Box Contents</div></div>
+<div class="footer" style="background:#0F3460">💡 Pro Tips: All images minimum 1000x1000px — zoom feature activates only above this. Use 1500x1500px for best quality. JPEG format preferred. Mobile preview before publishing — 70%+ customers shop on phone. Image 2 (Infographic) gets the most attention after the main image — make it count!</div>
+
+<!-- ═══ PAGE 3: BULLET POINTS ═══ -->
+<div class="sec-hdr" style="background:#191A2E"><h1>🎯 Amazon Bullet Points (1 to 5) — Complete Breakdown: What Each One Should Cover</h1></div>
+<div class="sec-sub" style="background:#0F3460">Every bullet must serve a clear purpose — use the formula, include keywords naturally, and write as if speaking directly to your customer. 🔥</div>
+<table>
+<thead style="background:#191A2E"><tr>
+  <th style="width:4%">BULLET #</th><th style="width:10%">HOOK (ALL CAPS)</th><th style="width:18%">WHAT TO COVER</th>
+  <th style="width:12%">KEYWORD TYPE</th><th style="width:18%">STRUCTURE / FORMAT</th><th style="width:28%">LIVE EXAMPLE</th><th style="width:10%">LIMIT</th>
+</tr></thead>
+<tbody>
+<tr class="r-orange">
+  <td class="num" style="color:#FF6B35">1</td>
+  <td class="lbl" style="color:#FF6B35">MAIN USP /<br>KEY BENEFIT</td>
+  <td>Lead with your product's single most important benefit. Answer the customer's core question: <strong>"Why should I buy this?"</strong> Primary keyword must appear here naturally.</td>
+  <td style="text-align:center;color:#FF6B35;font-weight:bold">Primary Keyword<br>(Highest volume)<br>Must appear here</td>
+  <td class="dodo">ALL CAPS HOOK — State the benefit + Include primary keyword naturally + Quantify the claim where possible (2x faster, 30% stronger)</td>
+  <td class="ex">LEAK-PROOF GUARANTEE — Our double-lock lid ensures zero spills, keeping your bag and belongings safe. Perfect stainless steel water bottle for daily use.</td>
+  <td style="text-align:center;color:#FF6B35;font-weight:bold">500 chars<br>(250 ideal)</td>
+</tr>
+<tr class="r-red">
+  <td class="num" style="color:#E74C3C">2</td>
+  <td class="lbl" style="color:#E74C3C">MATERIAL /<br>BUILD QUALITY</td>
+  <td>Address material safety, durability, and certifications. BPA free, food grade, rust resistant — <strong>this bullet builds customer trust.</strong> Directly resolve health and safety concerns.</td>
+  <td style="text-align:center;color:#E74C3C;font-weight:bold">Attribute Keywords<br>(material, safety,<br>certifications)</td>
+  <td class="dodo">ALL CAPS HOOK — Material name + Safety certification + Durability claim + Why it matters for the customer's health or daily use</td>
+  <td class="ex">FOOD-GRADE STAINLESS STEEL — Made with premium 304 stainless steel. BPA-free and rust-resistant. No metallic taste, 100% safe for hot and cold beverages.</td>
+  <td style="text-align:center;color:#E74C3C;font-weight:bold">500 chars<br>(250 ideal)</td>
+</tr>
+<tr class="r-blue">
+  <td class="num" style="color:#2980B9">3</td>
+  <td class="lbl" style="color:#2980B9">SIZE / SPECS /<br>COMPATIBILITY</td>
+  <td>Provide exact dimensions, weight, capacity, available colors, and compatibility. <strong>Specs drive purchase decisions</strong> — eliminate all doubt. Package contents can be listed here too.</td>
+  <td style="text-align:center;color:#2980B9;font-weight:bold">Secondary Keywords<br>(size, dimensions,<br>specifications)</td>
+  <td class="dodo">ALL CAPS HOOK — Exact size/capacity + Weight + Compatibility details + Available variants or colors</td>
+  <td class="ex">PERFECT 1-LITRE CAPACITY — 32oz wide-mouth bottle fits standard car cup holders. Lightweight at 350g. Available in 6 colors. Fits gym bags, backpacks, and laptop bags.</td>
+  <td style="text-align:center;color:#2980B9;font-weight:bold">500 chars<br>(250 ideal)</td>
+</tr>
+<tr class="r-purple">
+  <td class="num" style="color:#9B59B6">4</td>
+  <td class="lbl" style="color:#9B59B6">USE-CASE /<br>AUDIENCE</td>
+  <td>Describe who uses it, how, and when. Cover scenarios: gym, office, travel, kids, as a gift. <strong>Use-case and audience keywords</strong> fit perfectly here. The gifting angle expands your reach.</td>
+  <td style="text-align:center;color:#9B59B6;font-weight:bold">Use-case Keywords<br>Audience Keywords<br>(gym, kids, office,<br>gift for...)</td>
+  <td class="dodo">ALL CAPS HOOK — Primary use-case + Target audience + Occasions or activities + Gifting potential</td>
+  <td class="ex">IDEAL FOR GYM, OFFICE AND TRAVEL — Perfect for fitness enthusiasts, students, and working professionals. A great gift for men and women. TSA-approved and flight-friendly.</td>
+  <td style="text-align:center;color:#9B59B6;font-weight:bold">500 chars<br>(250 ideal)</td>
+</tr>
+<tr class="r-green">
+  <td class="num" style="color:#1E8449">5</td>
+  <td class="lbl" style="color:#1E8449">WARRANTY /<br>TRUST + IN BOX</td>
+  <td>Cover warranty period, complete box contents, customer support, and money-back guarantee. <strong>This bullet resolves last-minute hesitation</strong> — it is the most conversion-critical bullet.</td>
+  <td style="text-align:center;color:#1E8449;font-weight:bold">Brand Trust Terms<br>Warranty Terms<br>Closing Long-tail KW</td>
+  <td class="dodo">ALL CAPS HOOK — Warranty period + Complete box contents + Customer support commitment + Satisfaction guarantee</td>
+  <td class="ex">LIFETIME WARRANTY + COMPLETE KIT — Includes 1 bottle, 2 lids (straw + wide mouth), 1 cleaning brush, and carry bag. 24/7 customer support. 30-day money-back guarantee.</td>
+  <td style="text-align:center;color:#1E8449;font-weight:bold">500 chars<br>(250 ideal)</td>
+</tr>
+</tbody></table>
+<div class="footer" style="background:#0F3460">💡 Golden Formula: ALL CAPS HOOK — Benefit/Feature + Natural keyword + Clear customer value. Keep it under 250 characters — text gets cut on mobile beyond that! Bullets 1 and 2 get the most attention — make every word count.</div>
+
+<!-- ═══ PAGE 3: DESCRIPTION ═══ -->
+<div class="sec-hdr" style="background:#191A2E"><h1>📝 Amazon Description — Complete Deep Dive: Structure & Strategy</h1></div>
+<div class="sec-sub" style="background:#0F3460">The description is your storytelling space. 2000 characters to convert the undecided customer — use every word with purpose.</div>
+<table>
+<thead style="background:#1E8449"><tr>
+  <th style="width:4%">SEC #</th><th style="width:9%">SECTION NAME</th><th style="width:16%">WHAT TO WRITE</th>
+  <th style="width:12%">KEYWORD TYPE</th><th style="width:8%">CHAR GUIDE</th><th style="width:27%">LIVE EXAMPLE</th><th style="width:24%">DO ✅ & DON'T ❌</th>
+</tr></thead>
+<tbody>
+<tr class="r-orange"><td class="num" style="color:#FF6B35">1</td><td class="lbl" style="color:#FF6B35">PAIN POINT<br>OPENER</td><td>Start with the customer's problem — not your product. When they feel understood, they keep reading. One or two powerful sentences that hook them emotionally.</td><td style="text-align:center;color:#FF6B35;font-weight:bold">Emotional trigger words<br>Problem-based terms</td><td style="text-align:center;color:#FF6B35;font-weight:bold">~150 chars<br>Hook only</td><td class="ex">Tired of water bottles that leak in your bag? Frustrated by metallic-tasting drinks? You deserve better.</td><td class="dodo">✅ Address real customer pain<br>✅ Emotional, relatable tone<br>✅ Short and punchy<br>❌ Don't start with brand<br>❌ No product features yet<br>❌ No keyword stuffing</td></tr>
+<tr class="r-red"><td class="num" style="color:#E74C3C">2</td><td class="lbl" style="color:#E74C3C">SOLUTION<br>INTRO</td><td>Introduce your product as the direct answer to the pain. Name the product with primary keyword naturally. Connect problem to solution clearly.</td><td style="text-align:center;color:#E74C3C;font-weight:bold">Primary Keyword<br>+ Brand Name<br>(natural placement)</td><td style="text-align:center;color:#E74C3C;font-weight:bold">~150 chars<br>Product intro</td><td class="ex">Introducing AquaFlow — the premium stainless steel water bottle engineered for zero leaks and pure, clean taste every time.</td><td class="dodo">✅ Natural primary KW use<br>✅ Brand name mention<br>✅ Direct pain → solution link<br>❌ No exaggerated claims<br>❌ Don't list features yet<br>❌ Don't repeat KW twice</td></tr>
+<tr class="r-blue"><td class="num" style="color:#2980B9">3</td><td class="lbl" style="color:#2980B9">KEY FEATURES<br>ELABORATED</td><td>Expand on top 3–4 features with context and benefits. Don't just state 'BPA free' — explain why it matters. Secondary and attribute keywords appear naturally here.</td><td style="text-align:center;color:#2980B9;font-weight:bold">Secondary Keywords<br>Attribute Keywords<br>(material, tech, safety)</td><td style="text-align:center;color:#2980B9;font-weight:bold">~500 chars<br>Core features</td><td class="ex">Crafted from food-grade 304 stainless steel with double-wall vacuum insulation, it keeps drinks cold for 24 hours and hot for 12. The BPA-free lid features a dual-lock mechanism for a guaranteed leak-proof seal.</td><td class="dodo">✅ Feature + benefit format<br>✅ Secondary KW naturally<br>✅ Specific and factual<br>❌ No vague claims<br>❌ Don't repeat bullet points<br>❌ No HTML in plain description</td></tr>
+<tr class="r-purple"><td class="num" style="color:#9B59B6">4</td><td class="lbl" style="color:#9B59B6">TARGET AUDIENCE<br>+ USE-CASES</td><td>Describe exactly who uses it and when. Paint a vivid lifestyle picture. Use-case and audience keywords fit seamlessly in this section.</td><td style="text-align:center;color:#9B59B6;font-weight:bold">Use-case Keywords<br>Audience Keywords<br>Lifestyle Terms</td><td style="text-align:center;color:#9B59B6;font-weight:bold">~350 chars<br>Audience fit</td><td class="ex">Whether you're hitting the gym at 6am, powering through back-to-back meetings, or exploring trails on the weekend — AquaFlow is built for people who refuse to slow down.</td><td class="dodo">✅ Vivid lifestyle language<br>✅ Multiple use-cases<br>✅ Audience keywords natural<br>❌ Don't be too generic<br>❌ No shipping/delivery info<br>❌ No competitor mentions</td></tr>
+<tr class="r-teal"><td class="num" style="color:#1ABC9C">5</td><td class="lbl" style="color:#1ABC9C">BRAND STORY<br>/ TRUST</td><td>Brief brand story or mission. Why was this product created? What does your brand stand for? Builds long-term customer loyalty and emotional connection.</td><td style="text-align:center;color:#1ABC9C;font-weight:bold">Brand trust terms<br>Mission language</td><td style="text-align:center;color:#1ABC9C;font-weight:bold">~250 chars<br>Brand connection</td><td class="ex">At AquaFlow, we believe hydration should never be a compromise. Every bottle is designed with obsessive attention to quality — because your everyday essentials should work as hard as you do.</td><td class="dodo">✅ Authentic brand voice<br>✅ Emotional connection<br>✅ Builds trust naturally<br>❌ No false promises<br>❌ Don't sound generic<br>❌ No external links or URLs</td></tr>
+<tr class="r-green"><td class="num" style="color:#1E8449">6</td><td class="lbl" style="color:#1E8449">CALL TO<br>ACTION (CTA)</td><td>Close with a clear, confident call to action. Tell the customer exactly what to do next. Reinforce the value one final time. A strong CTA lifts conversion rates significantly.</td><td style="text-align:center;color:#1E8449;font-weight:bold">Closing Long-tail KW<br>Action Words</td><td style="text-align:center;color:#1E8449;font-weight:bold">~100 chars<br>Strong close</td><td class="ex">Ready to upgrade your hydration? Click 'Add to Cart' and experience the AquaFlow difference today.</td><td class="dodo">✅ Direct action language<br>✅ Closing long-tail KW<br>✅ Confident, positive tone<br>❌ No discount/sale language<br>❌ No external links<br>❌ Don't beg or oversell</td></tr>
+</tbody></table>
+<div class="formula"><div class="f-lbl" style="color:#27AE60">📐 DESCRIPTION STRUCTURE:</div><div class="f-val" style="background:#0F3460">Pain Point  →  Solution Intro  →  Key Features  →  Target Audience  →  Brand Story  →  Call to Action</div></div>
+<div class="footer" style="background:#0F3460">💡 HTML Tips: Use &lt;b&gt;bold&lt;/b&gt; for key phrases, line breaks for readability. Total limit: 2000 characters. If you have A+ Content enabled, description is less visible — but still fill it for SEO. Long-tail keywords here get indexed by Amazon!</div>
+
+<!-- ═══ PAGE 3: BACKEND KEYWORDS ═══ -->
+<div class="sec-hdr" style="background:#191A2E"><h1>⚙️ Backend Keywords — Complete Deep Dive: Maximise Every Byte</h1></div>
+<div class="sec-sub" style="background:#0F3460">250 bytes. Hidden from customers. Massive SEO impact. Use every byte strategically — no waste allowed.</div>
+<table>
+<thead style="background:#0F3460"><tr>
+  <th style="width:4%">CAT #</th><th style="width:10%">KEYWORD CATEGORY</th><th style="width:16%">WHAT TO ADD</th>
+  <th style="width:24%">EXAMPLES</th><th style="width:7%">PRIORITY</th><th style="width:7%">BYTE GUIDE</th><th style="width:32%">DO ✅ & DON'T ❌</th>
+</tr></thead>
+<tbody>
+<tr class="r-red"><td class="num" style="color:#E74C3C">1</td><td class="lbl" style="color:#E74C3C">MISSPELLINGS<br>& TYPOS</td><td>Common misspellings customers type. Amazon does NOT auto-correct — missing these means missing real traffic. Focus on primary keyword typos first.</td><td class="ex">waterbottle watter bottel stianless steell yogo mat wirless earbuds bluethooth headphones</td><td style="text-align:center;color:#E74C3C;font-weight:bold">🔴 HIGHEST</td><td style="text-align:center;color:#E74C3C;font-weight:bold">~50 bytes<br>Primary KW typos</td><td class="dodo">✅ Most common misspellings<br>✅ Phonetic variations too<br>❌ Don't use correct spelling<br>❌ No full sentences<br>❌ No commas needed</td></tr>
+<tr class="r-orange"><td class="num" style="color:#FF6B35">2</td><td class="lbl" style="color:#FF6B35">SYNONYMS &<br>ALTERNATE NAMES</td><td>Different words customers use for the same product. Sipper, flask, tumbler, canteen all mean water bottle — capture all of them.</td><td class="ex">sipper flask tumbler canteen drinkware vessel thermos jug mug cup carafe</td><td style="text-align:center;color:#FF6B35;font-weight:bold">🔴 HIGH</td><td style="text-align:center;color:#FF6B35;font-weight:bold">~60 bytes<br>All alternate terms</td><td class="dodo">✅ All common alternate names<br>✅ Industry + informal names<br>❌ Not already in title/bullets<br>❌ No duplicates<br>❌ No irrelevant synonyms</td></tr>
+<tr class="r-blue"><td class="num" style="color:#2980B9">3</td><td class="lbl" style="color:#2980B9">REGIONAL &<br>LOCAL TERMS</td><td>Terms used in specific regions. Indian, British, and American English all differ. Regional terms drive targeted, high-intent traffic.</td><td class="ex">water jug drinking bottle sports bottle gym bottle hiking flask office bottle cold bottle travel mug</td><td style="text-align:center;color:#2980B9;font-weight:bold">🟠 MEDIUM-HIGH</td><td style="text-align:center;color:#2980B9;font-weight:bold">~50 bytes<br>Regional variants</td><td class="dodo">✅ Regional English variations<br>✅ Local market terms<br>❌ English language only<br>❌ No offensive terms<br>❌ No irrelevant regions</td></tr>
+<tr class="r-purple"><td class="num" style="color:#9B59B6">4</td><td class="lbl" style="color:#9B59B6">ABBREVIATIONS<br>& SHORT FORMS</td><td>Common abbreviations customers type. Short and high-value — fit more keyword terms into your limited 250-byte space.</td><td class="ex">ss bpa mltr oz fl 304 bpa free insul vac insul dbl wall eco reuse</td><td style="text-align:center;color:#9B59B6;font-weight:bold">🟠 MEDIUM</td><td style="text-align:center;color:#9B59B6;font-weight:bold">~30 bytes<br>Short + efficient</td><td class="dodo">✅ Common product abbreviations<br>✅ Material + unit abbreviations<br>❌ Don't make up abbreviations<br>❌ Only widely used forms<br>❌ No internal codes</td></tr>
+<tr class="r-green"><td class="num" style="color:#1E8449">5</td><td class="lbl" style="color:#1E8449">COMPLEMENTARY<br>PRODUCT TERMS</td><td>Keywords of products commonly bought alongside yours. Cross-category terms significantly expand your product's discovery in search results.</td><td class="ex">gym bag protein shaker workout accessories sports kit lunchbox hiking gear fitness accessories</td><td style="text-align:center;color:#1E8449;font-weight:bold">🟡 MEDIUM</td><td style="text-align:center;color:#1E8449;font-weight:bold">~50 bytes<br>Related products</td><td class="dodo">✅ Commonly paired products<br>✅ Same use-case category<br>❌ No unrelated categories<br>❌ No competitor products<br>❌ Don't overdo this category</td></tr>
+<tr class="r-gold"><td class="num" style="color:#F39C12">6</td><td class="lbl" style="color:#F39C12">LONG-TAIL<br>LEFTOVERS</td><td>Long-tail keywords that were too long to fit naturally in your listing. Low competition, high-intent phrases that drive highly converting traffic.</td><td class="ex">best water bottle for hiking trail reusable bottle for office desk leak proof bottle for school kids insulated for cold drinks</td><td style="text-align:center;color:#F39C12;font-weight:bold">🟡 MEDIUM</td><td style="text-align:center;color:#F39C12;font-weight:bold">~60 bytes<br>Leftover long-tails</td><td class="dodo">✅ Phrases not in listing<br>✅ High intent long-tails<br>✅ Specific use-case phrases<br>❌ Don't repeat title phrases<br>❌ No generic broad terms</td></tr>
+</tbody></table>
+<div class="formula"><div class="f-lbl" style="color:#2980B9">📐 PRIORITY ORDER:</div><div class="f-val" style="background:#0F3460">Misspellings  →  Synonyms  →  Regional Terms  →  Abbreviations  →  Complementary Terms  →  Long-tail Leftovers</div></div>
+<div class="footer" style="background:#0F3460">💡 Key Rule: 250 BYTES — not characters. Spaces = 1 byte each. Lowercase only. No commas. No quotes. NEVER repeat words from title, bullets, or description — Amazon auto-indexes those. Repeating = wasting bytes = losing potential rankings.</div>
+
+<!-- ═══ PAGE 4: A+ CONTENT ═══ -->
+<div class="sec-hdr" style="background:#191A2E"><h1>⭐ A+ Content — Complete Deep Dive: Each Module Explained</h1></div>
+<div class="sec-sub" style="background:#0F3460">A+ Content can increase conversion rates by 3–10%. Brand Registry required. Think of it as a mini website inside your Amazon listing.</div>
+<table>
+<thead style="background:#0F3460"><tr>
+  <th style="width:4%">MOD #</th><th style="width:9%">MODULE NAME</th><th style="width:16%">WHAT TO INCLUDE</th>
+  <th style="width:11%">KEYWORD STRATEGY</th><th style="width:9%">IMAGE GUIDE</th><th style="width:27%">CONTENT EXAMPLE</th><th style="width:24%">DO ✅ & DON'T ❌</th>
+</tr></thead>
+<tbody>
+<tr class="r-orange"><td class="num" style="color:#FF6B35">1</td><td class="lbl" style="color:#FF6B35">HERO BANNER<br>+ BRAND INTRO</td><td>Full-width header image with product as the hero. Short brand tagline. Introduce who you are in 1–2 sentences. First impression — make it visually stunning.</td><td style="text-align:center;color:#FF6B35;font-weight:bold">Brand Name<br>Tagline terms<br>Core product KW</td><td style="text-align:center;color:#FF6B35;font-weight:bold">Min 970x300px<br>High contrast<br>Product centred</td><td class="ex">AquaFlow — Engineered for the relentless. [Hero image: bottle against a gym backdrop with bold white tagline overlaid]</td><td class="dodo">✅ Premium lifestyle image<br>✅ Brand tagline visible<br>✅ Short, punchy copy<br>❌ No pricing or discounts<br>❌ No cluttered text overlay<br>❌ No blurry images</td></tr>
+<tr class="r-red"><td class="num" style="color:#E74C3C">2</td><td class="lbl" style="color:#E74C3C">KEY FEATURES<br>WITH ICONS</td><td>3–5 features as icon + headline + 1–2 sentence explanation. Most-read module — make it highly skimmable. Each feature must solve a specific customer problem.</td><td style="text-align:center;color:#E74C3C;font-weight:bold">Attribute Keywords<br>Feature terms<br>Safety/material KWs</td><td style="text-align:center;color:#E74C3C;font-weight:bold">Square icons<br>200x200px min<br>Consistent style</td><td class="ex">Icon: Drop + "LEAK-PROOF LID" — Dual-lock mechanism prevents spills even when tossed in your bag.<br>Icon: Thermometer + "STAYS COLD 24HRS" — Vacuum insulation keeps drinks at the perfect temperature all day.</td><td class="dodo">✅ Icon + headline + 1 line<br>✅ Feature → benefit format<br>✅ Attribute KW in headline<br>❌ No more than 5 features<br>❌ No vague headlines<br>❌ Inconsistent icon styles</td></tr>
+<tr class="r-blue"><td class="num" style="color:#2980B9">3</td><td class="lbl" style="color:#2980B9">LIFESTYLE<br>IMAGES</td><td>Show your product in real use across multiple scenarios. The customer must see themselves using it. Emotional connection drives purchases more than specs.</td><td style="text-align:center;color:#2980B9;font-weight:bold">Use-case Keywords<br>Audience Keywords<br>Scenario terms</td><td style="text-align:center;color:#2980B9;font-weight:bold">Min 970x600px<br>Real people/scenes<br>Natural lighting</td><td class="ex">Image 1: Person at gym with AquaFlow on bench beside weights.<br>Image 2: Professional at office desk with bottle beside laptop.<br>Image 3: Hiker on trail taking a sip at sunrise.</td><td class="dodo">✅ Real lifestyle scenarios<br>✅ Natural, authentic feel<br>✅ Target audience visible<br>❌ No stock photo feel<br>❌ No overly staged shots<br>❌ No logo-only images</td></tr>
+<tr class="r-purple"><td class="num" style="color:#9B59B6">4</td><td class="lbl" style="color:#9B59B6">COMPARISON<br>CHART</td><td>Compare your product variants — or your product vs. a generic version. Never name competitors. Reduces confusion and is excellent for upselling higher variants.</td><td style="text-align:center;color:#9B59B6;font-weight:bold">Product variant names<br>Feature comparison terms<br>Size/spec keywords</td><td style="text-align:center;color:#9B59B6;font-weight:bold">Table format<br>Check marks<br>Clear headers</td><td class="ex">AquaFlow 500ml vs 1L vs Pro:<br>Capacity: 500ml / 1000ml / 1200ml<br>Insulation: 12hr / 24hr / 36hr<br>Lid Type: Straw / Wide / Both</td><td class="dodo">✅ Your variants only<br>✅ Feature-based comparison<br>✅ Clear visual hierarchy<br>❌ No named competitor brands<br>❌ No false advantages<br>❌ Don't compare irrelevant specs</td></tr>
+<tr class="r-green"><td class="num" style="color:#1E8449">5</td><td class="lbl" style="color:#1E8449">BRAND STORY<br>MODULE</td><td>Tell your brand's origin story. Why was this product created? What values drive it? Customers who connect with your story become loyal repeat buyers.</td><td style="text-align:center;color:#1E8449;font-weight:bold">Brand values<br>Mission terms<br>Authenticity language</td><td style="text-align:center;color:#1E8449;font-weight:bold">Founder or team<br>photo 600x400px</td><td class="ex">AquaFlow was born in 2019 when our founder — an ultramarathon runner — couldn't find a bottle that kept water cold through a 6-hour race. Three years and 47 prototypes later, AquaFlow exists.</td><td class="dodo">✅ Authentic founding story<br>✅ Human, relatable voice<br>✅ Connects brand to product<br>❌ No fake stories<br>❌ No pricing information<br>❌ Don't make it too lengthy</td></tr>
+<tr class="r-gold"><td class="num" style="color:#F39C12">6</td><td class="lbl" style="color:#F39C12">FAQ /<br>HOW TO USE</td><td>Answer the top 4–6 questions customers ask before buying. Reduces pre-purchase doubt and post-purchase disappointment. Pull from real reviews and Q&A sections.</td><td style="text-align:center;color:#F39C12;font-weight:bold">Long-tail KWs<br>Question-based terms<br>Conversational phrases</td><td style="text-align:center;color:#F39C12;font-weight:bold">Clean text layout<br>Q bold, A normal<br>No image needed</td><td class="ex">Q: Is this bottle dishwasher safe?<br>A: Yes, all parts are 100% dishwasher safe on the top rack.<br>Q: Does it work with carbonated drinks?<br>A: No — designed for still water and hot beverages only.</td><td class="dodo">✅ Real customer questions<br>✅ Honest, clear answers<br>✅ Long-tail KW in answers<br>❌ No fake positive Q&A<br>❌ No misleading answers<br>❌ Don't skip tough questions</td></tr>
+</tbody></table>
+<div class="formula"><div class="f-lbl" style="color:#1ABC9C">📐 MODULE FLOW:</div><div class="f-val" style="background:#0F3460">Hero Banner  →  Key Features  →  Lifestyle Images  →  Comparison Chart  →  Brand Story  →  FAQ / How-to</div></div>
+<div class="footer" style="background:#0F3460">💡 A+ Pro Tips: Always preview on mobile before publishing — 70%+ of customers browse on phone. Amazon partially indexes A+ text for SEO. The comparison chart is the single highest-converting module. Refresh A+ every 6 months with updated lifestyle images.</div>
+<div class="sec-hdr" style="background:#191A2E"><h1>🚫 Amazon Listings — Master AVOID List (Applies to All Elements)</h1></div>
+<div class="sec-sub" style="background:#0F3460">Ignoring these rules can result in listing suppression, account suspension, and direct loss of conversions. Treat this list as non-negotiable. 🚨</div>
+<table>
+<thead style="background:#191A2E"><tr>
+  <th style="width:10%">ELEMENT</th>
+  <th style="width:20%">WHAT TO AVOID</th>
+  <th style="width:20%">WHY AVOID?</th>
+  <th style="width:22%">CONSEQUENCE</th>
+  <th style="width:28%">WHAT TO DO INSTEAD</th>
+</tr></thead>
+<tbody>
+<tr class="r-gray">
+  <td style="text-align:center"><span class="badge b-green">ALL ELEMENTS</span></td>
+  <td class="avoid-what">Price, discount, sale, or promotional words</td>
+  <td>Strict Amazon TOS violation</td>
+  <td>Listing suppressed or removed immediately</td>
+  <td>Highlight features and benefits — show value, not price</td>
+</tr>
+<tr class="r-orange">
+  <td style="text-align:center"><span class="badge b-orange">ALL ELEMENTS</span></td>
+  <td class="avoid-what">Competitor brand names (Apple, Nike, Samsung...)</td>
+  <td>Trademark infringement — potential legal issue</td>
+  <td>Account suspension + possible legal action</td>
+  <td>Use generic category terms — 'premium quality' is acceptable</td>
+</tr>
+<tr class="r-blue">
+  <td style="text-align:center"><span class="badge b-blue">TITLE</span></td>
+  <td class="avoid-what">Repeating the same keyword twice</td>
+  <td>Keyword stuffing — Amazon indexes each word once only</td>
+  <td>Ranking drops, listing appears spammy</td>
+  <td>Use synonyms — e.g. 'bottle' and 'sipper' as separate terms</td>
+</tr>
+<tr class="r-blue">
+  <td style="text-align:center"><span class="badge b-blue">TITLE</span></td>
+  <td class="avoid-what">Special characters: !, @, #, $, %, *</td>
+  <td>Amazon policy violation</td>
+  <td>Listing not approved or suppressed</td>
+  <td>Pipe | and comma are permitted — use those for separation</td>
+</tr>
+<tr class="r-blue">
+  <td style="text-align:center"><span class="badge b-blue">TITLE</span></td>
+  <td class="avoid-what">Subjective claims: best, #1, world's greatest</td>
+  <td>Unverifiable — Amazon requires factual claims only</td>
+  <td>Listing flagged or removed</td>
+  <td>Use 'award-winning' or 'customer-loved' only if supported by proof</td>
+</tr>
+<tr class="r-orange">
+  <td style="text-align:center"><span class="badge b-gold">BULLET POINTS</span></td>
+  <td class="avoid-what">Shipping info, delivery time, seller contact</td>
+  <td>Strict Amazon TOS violation</td>
+  <td>Listing suppressed immediately</td>
+  <td>Product features and benefits only — shipping is Amazon's responsibility</td>
+</tr>
+<tr class="r-red">
+  <td style="text-align:center"><span class="badge b-red">BULLET POINTS</span></td>
+  <td class="avoid-what">HTML tags (bold, italic, line breaks, etc.)</td>
+  <td>HTML does not render in bullets — raw code is displayed</td>
+  <td>Looks unprofessional, confuses customers</td>
+  <td>Use ALL CAPS for emphasis — plain text is the only formatting that works</td>
+</tr>
+<tr class="r-teal">
+  <td style="text-align:center"><span class="badge b-teal">DESCRIPTION</span></td>
+  <td class="avoid-what">External website URLs or email addresses</td>
+  <td>Driving off-platform traffic is not permitted</td>
+  <td>Listing removed and account warned</td>
+  <td>Brand story and product info only — 'Visit our store' is acceptable</td>
+</tr>
+<tr class="r-teal">
+  <td style="text-align:center"><span class="badge b-teal">DESCRIPTION</span></td>
+  <td class="avoid-what">Absolute claims: '100% satisfaction guaranteed'</td>
+  <td>Unverifiable — violates Amazon's claims policy</td>
+  <td>Listing flagged, potential removal</td>
+  <td>Use specific promises: '30-day money back', '1-year warranty'</td>
+</tr>
+<tr class="r-purple">
+  <td style="text-align:center"><span class="badge b-purple">BACKEND KW</span></td>
+  <td class="avoid-what">Keywords already in title or bullet points</td>
+  <td>Amazon auto-indexes title/bullets — repetition wastes bytes</td>
+  <td>250-byte limit wasted, important keywords get dropped</td>
+  <td>Use new synonyms, misspellings, regional terms, and abbreviations</td>
+</tr>
+<tr class="r-purple">
+  <td style="text-align:center"><span class="badge b-purple">BACKEND KW</span></td>
+  <td class="avoid-what">Your own brand name</td>
+  <td>Amazon automatically indexes your brand name</td>
+  <td>Wastes precious backend keyword space</td>
+  <td>Use competitor generic terms and alternate spellings to expand reach</td>
+</tr>
+<tr class="r-gold">
+  <td style="text-align:center"><span class="badge b-gold">A+ CONTENT</span></td>
+  <td class="avoid-what">Pricing, discounts, or promotional text</td>
+  <td>A+ rules permit product/brand information only</td>
+  <td>A+ submission rejected by Amazon</td>
+  <td>Product storytelling, features, and lifestyle use-cases work best</td>
+</tr>
+<tr class="r-gray">
+  <td style="text-align:center"><span class="badge b-green">ALL ELEMENTS</span></td>
+  <td class="avoid-what">Inaccurate or false product claims</td>
+  <td>Increases returns, negative reviews, and customer complaints</td>
+  <td>Account health drops, risk of suspension</td>
+  <td>Only write claims you can verify — honest, accurate descriptions perform best</td>
+</tr>
+</tbody></table>
+<div class="footer" style="background:#0F3460">🚨 Remember: You must satisfy both the Amazon algorithm AND the customer experience. Consistently following Amazon's policies leads to stronger organic rankings and long-term account health.</div>
+
+</div></body></html>
